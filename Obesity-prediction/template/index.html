@@ -1,0 +1,343 @@
+{% load static %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta name="description" content="" />
+<meta name="keywords" content="" />
+<title>Al Powered Server Log Management Software</title>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="{% static 'Aiserv.css' %}"/>
+</head>
+<body>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+		}
+		
+		a {
+			text-decoration: underline;
+			color: #0F8C8C;
+		}
+		
+		a:hover {
+			text-decoration: none;
+		}
+		
+		body {
+			font-size: 11.5pt;
+			color: #5C5B5B;
+			line-height: 1.75em;
+			background:#676161;
+		}
+		
+		body,input {
+			font-family: Georgia, serif;
+		}
+		
+		strong {
+			color: #2C2B2B;
+		}
+		h2,h3,h4 {
+			color: #2C2B2B;
+			margin-bottom: 1em;
+		}
+		
+		h3 {
+			font-size: 1.75em;
+		}
+		
+		h4 {
+			font-size: 1.5em;
+		}
+		
+		img.alignleft {
+			margin: 5px 20px 20px 0;
+			float: left;
+		}
+		
+		img.aligntop {
+			margin: 5px 0 20px 0;
+		}
+		
+		img.pic {
+			padding: 5px;
+			border: solid 1px #D4D4D4;
+		}
+		
+		p {
+			margin-bottom: 1.5em;
+		}
+		
+		ul {
+			margin-bottom: 1.5em;
+		}
+		
+		ul h4 {
+			margin-bottom: 0.35em;
+		}
+		
+		.box {
+			overflow: hidden;
+			margin-bottom: 1em;
+		}
+		
+		.date {
+			background: #6E6E6E;
+			padding: 5px 6px 5px 6px;
+			margin: 0 6px 0 0;
+			color: #FFFFFF;
+			font-size: 0.8em;
+			border-radius: 2px;
+		}
+		
+		#content {
+			width: 665px;
+			float: left;
+			padding: 0;
+		}
+		
+		#content-box1 {
+			width: 320px;
+			float: left;
+		}
+		
+		#content-box2 {
+			margin: 0 0 0 345px;
+			width: 320px;
+		}
+		
+		#footer {
+			margin: 40px 0 120px 0;
+			text-align: center;
+			color: #8C8B8B;
+		}
+		
+		#footer a {
+			color: #8C8B8B;
+		}
+		
+		#header {
+			height: 50px;
+			position: relative;
+			background: #900d0d;
+			color: #FFFFFF;
+			width: 100%;
+			height:150px;
+			border: solid 1px #7E7E7E;
+			border-top-left-radius: 5px;
+			border-top-right-radius: 5px;
+			overflow: hidden;
+		}
+		
+		#logo { 
+			line-height: 160px;
+			height: 160px;
+			padding: 5px 0 0 0;
+			position: absolute;
+			top: 0;
+			left: 445px;
+		}
+		
+		#logo a {
+			text-decoration: none;
+			color: #FFFFFF;
+			text-shadow: 0 1px 1px #3E3E3E;
+		}
+		
+		#logo h1 {
+			font-size: 2.25em;
+		}
+		
+		#slogan {
+			line-height: 160px;
+			height: 160px;
+			padding: 5px 0 0 0;
+			position: absolute;
+			right: 45px;
+			top: 0;
+		}
+		
+		#slogan h2 {
+			color: #BEBEBE;
+			font-size: 1.2em;
+			text-shadow: 0 1px 1px #3E3E3E;
+		}
+		
+		#menu {
+			padding: 0 45px 0 45px;
+			position: relative;
+			background:#000;
+			margin: 0 0 0 0;
+			height: 60px;
+			line-height: 60px;
+			width: 890px;
+			border-top: solid 1px #5AD7D7;
+			text-shadow: 0 1px 1px #007D7D;
+		}
+		
+		#menu a {
+			text-decoration: none;
+			color: #FFFFFF;
+			font-size: 1.25em;
+			letter-spacing: -1px;
+		}
+		
+		#menu ul {
+			list-style: none;
+		}
+		
+		#menu ul li {
+			padding: 0 20px 0 20px;
+			display: inline;
+		}
+		
+		#menu ul li.first {
+			padding-left: 0;
+		}
+		
+		#page {
+			padding: 45px 45px 15px 45px;
+			position: relative;
+			width: 890px;
+			margin: 0;
+		}
+		
+		#page .section-list {
+			list-style: none;
+			padding-left: 0;
+		}
+		
+		#page .section-list li {
+			clear: both;
+			padding: 30px 0 30px 0;
+		}
+		
+		#page ul {
+			list-style: none;
+		}
+		
+		#page ul li {
+			border-top: solid 1px #D4D4D4;
+			padding: 15px 0 15px 0;
+		}
+		
+		#page ul li.first {
+			padding-top: 0;
+			border-top: 0;
+		}
+		
+		#page-bottom {
+			position: relative;
+			margin: 0;
+			background: #6E6E6E url(images/img03.jpg) top left no-repeat;
+			border: solid 1px #7E7E7E;
+			width: 888px;
+			padding: 45px 45px 0 45px;
+			color: #DCDCDC;
+			border-bottom-left-radius: 5px;
+			border-bottom-right-radius: 5px;
+		}
+		
+		#page-bottom a {
+			color: #F5F5F5;
+		}
+		
+		#page-bottom h2, #page-bottom h3, #page-bottom h4 {
+			color: #FFFFFF;
+		}
+		
+		#page-bottom ul {
+			list-style: none;
+		}
+		
+		#page-bottom ul li {
+			border-top: solid 1px #8F8F8F;
+			padding: 15px 0 15px 0;
+		}
+		
+		#page-bottom ul li.first {
+			padding-top: 0;
+			border-top: 0;
+		}
+		
+		#page-bottom-content {
+			width: 665px;
+			float: left;
+		}
+		
+		#page-bottom-sidebar {
+			width: 200px;
+			margin: 0 0 0 690px;
+		}
+		
+		#search input.form-submit {
+			margin-left: 1em;
+			color: #FFFFFF;
+			padding: 10px;
+			background: #2FACAC;
+			border: 0;
+		}
+		
+		#search input.form-text {
+			border: solid 1px #8F8F8F;
+			padding: 10px;
+		}
+		
+		#sidebar {
+			width: 200px;
+			padding: 0;
+			margin: 0 0 0 690px;
+		}
+		
+		#splash {
+			margin: 0 0 0 0;
+			height: 250px;
+			position: relative;
+			padding: 45px 45px 10px 45px;
+			width: 890px;
+		}
+		
+		#splash .pic {
+			padding: 9px;
+		}
+		
+		#wrapper {
+			position: relative;
+			width: 980px;
+			margin: 40px auto 0 auto;
+			background: #FFFFFF;
+		}
+	</style>
+<div id="wrapper">
+	<div id="header">
+		<div id="logo">
+			<center><font size="4" color="yellow" style="margin-left: -250px;">Machine Learning Approach for Prediction of Obesity Levels based on Eating Habits</font></center>
+		</div>
+		<div id="slogan">
+		</div>
+	</div>
+	<div id="menu">	
+		<ul><center>
+			<li class="first current_page_item"><a href="{% url 'home' %}"><font size="" color="yellow">Home</font></a></li>
+		{% if user.is_authenticated %}
+			{% if user.is_staff %}
+			<li class="first current_page_item"><a href="{% url 'loaddata' %}"><font size="" color="yellow">Load Data Here</font></a></li>
+			<li class="first current_page_item"><a href="{% url 'loadmodel' %}"><font size="" color="yellow">Train Model Here</font></a></li>
+		{% else %}
+		<li class="first current_page_item"><a href="{% url 'prediction' %}"><font size="" color="yellow">Predictons</font></a></li>
+		{% endif %}
+		<li class="first current_page_item"><a href="{% url 'logout' %}"><font size="" color="yellow">Logout</font></a></li>
+		{% else %}
+			<li class="first current_page_item"><a href="{% url 'admin_login' %}"><font size="" color="yellow">Admin Login Here</font></a></li>
+			<li class="first current_page_item"><a href="{% url 'login' %}"><font size="" color="yellow">User Login Here</font></a></li>
+			<li class="first current_page_item"><a href="{% url 'register' %}"><font size="" color="yellow">New User Signup Here</font></a></li>
+		{% endif %}
+		</center></ul>
+		<br class="clearfix" />
+	</div>
+	<div>
+		{% block main %}{% endblock %}
+	</div>
+	</body>
+</html>

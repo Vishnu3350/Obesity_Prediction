@@ -1,0 +1,119 @@
+{% extends 'index.html'%}
+{% block main %}
+{% if output %}
+<div style="height: 55vh;display:flex;justify-content:center;align-items:center;">
+    <div >
+        {{output | safe }}
+    </div>
+</div>
+{% endif %}
+{% if data %}
+<style>
+    .row-data .message {
+        font-weight: bold;
+        margin-top: 5px;
+    }
+    #results{
+        overflow-y: scroll;
+        height: 270px;
+        border:1px solid black;
+        border-radius: 10px;
+        padding-left:20px ;
+    }
+    section{
+        height: 340px;
+    }
+</style>
+<div style="margin-left: 30px;height:55vh;margin-right: 20px;margin-top:10px">
+    <h1 style="margin-bottom: 20px;">Prediction Results</h1>
+    <div id="results">
+        {% for item in data %}
+            <div class="row-data">
+                <pre>{{ item.row }}</pre>  <!-- This will display the row data -->
+                <p class="message">{{ item.message }}</p>  <!-- This will display the message -->
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% if test %}
+<style>
+    /* Form Container */
+    form {
+        width: 80%;
+        max-width: 500px;
+        margin: 50px auto;
+        padding: 10px;
+        background-color: #f9f9f9;
+        border-radius: 8px;
+        border: 1px solid black;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Title or Heading */
+    h1 {
+        text-align: center;
+        color: #333;
+    }
+    
+    /* Message Section */
+    p {
+        font-size: 14px;
+        color: #d9534f;
+        text-align: center;
+    }
+    
+    /* Input Group Styling */
+    .inputGroup {
+        margin-bottom: 15px;
+    }
+    
+    label {
+        font-size: 16px;
+        font-weight: bold;
+        color: #333;
+        display: block;
+        margin-bottom: 8px;
+    }
+    
+    input[type="file"] {
+        width: 95%;
+        padding: 10px;
+        border: 2px solid #ccc;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14p
+    }   
+    .submitForm {
+        background-color:  #900d0d;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        display: block;
+        margin: 20px auto;
+        transition: background-color 0.3s ease;
+    }
+    
+    .submitForm:hover {
+        background-color:  #900d0d;
+    }
+    
+    .submitForm {
+        width: auto;
+    }     
+</style>
+<div style="height: 50vh;">
+    <form action="{% url 'prediction' %}" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+            <div class="inputGroup">
+                <label for="name">Test File </label>
+                <input type="file" id="name" name="file" placeholder="Enter Name" required style="cursor: pointer;">
+            </div>
+        <button class="submitForm" style="margin-left:200px">Predict</button>
+    </form>
+</div>
+{% endif %}
+{% endblock %}
